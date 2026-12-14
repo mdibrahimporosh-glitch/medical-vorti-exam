@@ -13,6 +13,7 @@ import type {
   QuizMode,
   UserProgress,
 } from './types/biology';
+import { useOnlineStatus } from './hooks/usePWAInstall';
 import { playChime } from './utils/audio';
 import {
   countMasteredTypes,
@@ -43,13 +44,19 @@ export default function App() {
   const [sessionCorrect, setSessionCorrect] = useState(0);
   const [sessionWrong, setSessionWrong] = useState(0);
 
-  // Sync Tailwind .dark class on <html>
+  const isOnline = useOnlineStatus();
+
+  // Sync Tailwind .dark class on <html> and mobile status bar theme-color
   useEffect(() => {
     const root = document.documentElement;
     if (progress.theme === 'dark') {
       root.classList.add('dark');
     } else {
       root.classList.remove('dark');
+    }
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute('content', progress.theme === 'dark' ? '#181715' : '#F5F0E6');
     }
   }, [progress.theme]);
 
@@ -340,6 +347,18 @@ export default function App() {
         onClose={() => setQuizOpen(false)}
         onOvertimeTick={() => playChime('overtime', progress.soundEnabled)}
       />
+
+      {!isOnline && (
+        <div
+          role="status"
+          aria-live="polite"
+          data-testid="offline-mode-banner"
+          className="fixed bottom-4 left-4 z-40 flex items-center gap-2 rounded-xl border border-[#B4691E]/40 dark:border-[#D9A05B]/40 bg-[#FCF9F2]/95 dark:bg-[#211F1C]/95 px-3 py-2 text-xs font-medium text-[#2B2620] dark:text-[#E8E2D5] shadow-lg backdrop-blur-md"
+        >
+          <span className="h-2 w-2 rounded-full bg-[#2E7D67] dark:bg-[#5FA892]" />
+          <span>অফলাইন মোড চালু — সব অধ্যায়, ছবি ও কুইজ ক্যাশ থেকে চলছে</span>
+        </div>
+      )}
     </div>
   );
 }

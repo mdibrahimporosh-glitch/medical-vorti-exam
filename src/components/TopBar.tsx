@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Moon, RotateCcw, Sun, Volume2, VolumeX } from 'lucide-react';
 import { formatScore, toBanglaDigits } from '../utils/quizEngine';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface TopBarProps {
   totalPracticed: number;
@@ -114,6 +115,7 @@ export const TopBar: React.FC<TopBarProps> = ({
 
         {/* Zone 3: Compact Single-Line Controls */}
         <div className="flex items-center gap-1.5 shrink-0">
+          <PWAInstallButton />
           <button
             type="button"
             onClick={onToggleSound}
