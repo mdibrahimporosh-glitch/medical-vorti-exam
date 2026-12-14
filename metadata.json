@@ -1,0 +1,8 @@
+{
+  "name": "মেডিকেল জীববিজ্ঞান — ফেজ ১ (শীর্ষ ৫ অধ্যায়)",
+  "description": "বাংলাদেশ মেডিকেল ভর্তি পরীক্ষার (MBBS / MAT) ২৬ বছরের প্রশ্নব্যাংক এনালাইসিসভিত্তিক শীর্ষ ৫ অধ্যায়, ৩৪টি মাস্টার টাইপ, ইনলাইন SVG চিত্র ও ৩০০+ MCQ প্র্যাকটিস অ্যাপ।",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
