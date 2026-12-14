@@ -18,11 +18,11 @@ export default defineConfig(() => {
           'pwa-192x192.png',
           'pwa-512x512.png',
           'pwa-maskable-512x512.png',
-          'images/*.jpg',
+          'images/*',
         ],
         manifest: {
           id: '/',
-          name: 'MedBio Master — ফেজ ১',
+          name: 'MedBio Master — শীর্ষ ১০ অধ্যায়',
           short_name: 'MedBio',
           description:
             'বাংলাদেশ মেডিকেল ভর্তি পরীক্ষার (MBBS / MAT) ২৬ বছরের প্রশ্নব্যাংক এনালাইসিসভিত্তিক অফলাইন জীববিজ্ঞান প্র্যাকটিস অ্যাপ।',
@@ -101,7 +101,7 @@ export default defineConfig(() => {
               options: {
                 cacheName: 'medbio-scientific-images',
                 expiration: {
-                  maxEntries: 30,
+                  maxEntries: 60,
                   maxAgeSeconds: 60 * 60 * 24 * 365,
                 },
                 cacheableResponse: {

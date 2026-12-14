@@ -67,11 +67,11 @@ export const TopBar: React.FC<TopBarProps> = ({
         <div className="flex items-center gap-2 min-w-0">
           <div className="w-7 h-7 rounded-lg bg-[#2E7D67]/12 dark:bg-[#5FA892]/15 border border-[#2E7D67]/30 dark:border-[#5FA892]/35 flex items-center justify-center shrink-0">
             <span className="font-mono font-bold text-xs text-[#2E7D67] dark:text-[#5FA892]">
-              M1
+              MB
             </span>
           </div>
           <h1 className="text-sm sm:text-[15px] font-bold tracking-tight text-[#2B2620] dark:text-[#E8E2D5] truncate">
-            মেডিকেল জীববিজ্ঞান — ফেজ ১ (শীর্ষ ৫ অধ্যায়)
+            মেডিকেল জীববিজ্ঞান — শীর্ষ ১০ অধ্যায়
           </h1>
         </div>
 

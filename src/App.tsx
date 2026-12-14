@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ChapterTabs } from './components/ChapterTabs';
 import { FilterBar } from './components/FilterBar';
 import { QuizModal } from './components/QuizModal';
+import { RapidReviewModal } from './components/RapidReviewModal';
 import { TopBar } from './components/TopBar';
 import { TypeCard } from './components/TypeCard';
 import { ALL_QUESTIONS, ALL_TYPES, CHAPTERS, TYPES_BY_CHAPTER } from './data/index';
@@ -25,12 +26,15 @@ import {
   recordAnswerInProgress,
   saveProgress,
   selectNextQuestion,
+  toBanglaDigits,
 } from './utils/quizEngine';
 
 export default function App() {
   const [progress, setProgress] = useState<UserProgress>(() => loadProgress());
   const [activeChapter, setActiveChapter] = useState<ChapterId>('ch1');
   const [importance, setImportance] = useState<ImportanceLevel | 'all'>('all');
+  const [crashMode, setCrashMode] = useState(false);
+  const [rapidReviewOpen, setRapidReviewOpen] = useState(false);
   const [memoryStrategy, setMemoryStrategy] = useState<MemoryStrategy | 'all'>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [searchAllChapters, setSearchAllChapters] = useState(false);
@@ -70,6 +74,16 @@ export default function App() {
     [progress.typeStats],
   );
 
+  const highestTypes = useMemo(
+    () => ALL_TYPES.filter((t) => t.importance === 'highest'),
+    [],
+  );
+
+  const crashMasteredCount = useMemo(
+    () => countMasteredTypes(highestTypes, progress.typeStats),
+    [highestTypes, progress.typeStats],
+  );
+
   const diagramPoolCount = useMemo(
     () => getQuizPool(ALL_QUESTIONS, 'diagram').length,
     [],
@@ -90,15 +104,17 @@ export default function App() {
   const effectiveScopeChapter: ChapterId | 'all' =
     searchAllChapters && searchQuery.trim().length > 0 ? 'all' : activeChapter;
 
+  const effectiveImportance: ImportanceLevel | 'all' = crashMode ? 'highest' : importance;
+
   const filteredTypes = useMemo(
     () =>
       filterMasterTypes(ALL_TYPES, {
         chapterId: effectiveScopeChapter,
-        importance,
+        importance: effectiveImportance,
         memoryStrategy,
         searchQuery,
       }),
-    [effectiveScopeChapter, importance, memoryStrategy, searchQuery],
+    [effectiveScopeChapter, effectiveImportance, memoryStrategy, searchQuery],
   );
 
   const totalInScope =
@@ -106,7 +122,7 @@ export default function App() {
       ? ALL_TYPES.length
       : TYPES_BY_CHAPTER[effectiveScopeChapter].length;
 
-  const activeChapterMeta = CHAPTERS.find((c) => c.id === activeChapter)!;
+  const activeChapterMeta = CHAPTERS.find((c) => c.id === activeChapter) ?? CHAPTERS[0];
 
   const currentQuizPool = useMemo(
     () => getQuizPool(ALL_QUESTIONS, quizMode, quizTargetTypeId),
@@ -205,6 +221,22 @@ export default function App() {
     [progress.soundEnabled],
   );
 
+  const handleToggleCrashMode = useCallback(() => {
+    playChime('click', progress.soundEnabled);
+    setCrashMode((prev) => {
+      const next = !prev;
+      setImportance(next ? 'highest' : 'all');
+      return next;
+    });
+  }, [progress.soundEnabled]);
+
+  const handleChangeImportance = useCallback((val: ImportanceLevel | 'all') => {
+    setImportance(val);
+    if (val !== 'highest') {
+      setCrashMode(false);
+    }
+  }, []);
+
   const handleToggleTheme = () => {
     playChime('click', progress.soundEnabled);
     setProgress((prev) => ({
@@ -230,6 +262,7 @@ export default function App() {
   };
 
   const handleResetFilters = () => {
+    setCrashMode(false);
     setImportance('all');
     setMemoryStrategy('all');
     setSearchQuery('');
@@ -259,20 +292,32 @@ export default function App() {
           }}
           typeStats={progress.typeStats}
           onStartGlobalQuiz={(mode) => launchQuiz(mode)}
+          onOpenRapidReview={() => {
+            playChime('click', progress.soundEnabled);
+            setRapidReviewOpen(true);
+          }}
+          crashMode={crashMode}
+          onToggleCrashMode={handleToggleCrashMode}
           totalQuestions={ALL_QUESTIONS.length}
+          totalTypesCount={ALL_TYPES.length}
           diagramQuestionsCount={diagramPoolCount}
           trapQuestionsCount={trapPoolCount}
         />
 
         <FilterBar
-          importance={importance}
-          onChangeImportance={setImportance}
+          importance={effectiveImportance}
+          onChangeImportance={handleChangeImportance}
+          crashMode={crashMode}
+          onToggleCrashMode={handleToggleCrashMode}
+          crashMasteredCount={crashMasteredCount}
+          crashTotalCount={highestTypes.length}
           memoryStrategy={memoryStrategy}
           onChangeMemoryStrategy={setMemoryStrategy}
           searchQuery={searchQuery}
           onChangeSearchQuery={setSearchQuery}
           searchAllChapters={searchAllChapters}
           onToggleSearchAllChapters={() => setSearchAllChapters((v) => !v)}
+          totalChaptersCount={CHAPTERS.length}
           matchedCount={filteredTypes.length}
           totalInScope={totalInScope}
         />
@@ -282,7 +327,7 @@ export default function App() {
           <div>
             <h2 className="text-lg sm:text-xl font-bold text-[#2B2620] dark:text-[#E8E2D5]">
               {effectiveScopeChapter === 'all'
-                ? 'সব ৫ অধ্যায়ে সার্চের ফলাফল'
+                ? `সব ${toBanglaDigits(CHAPTERS.length)} অধ্যায়ে সার্চের ফলাফল`
                 : `${activeChapterMeta.rankBn} ${activeChapterMeta.title} — ${activeChapterMeta.paperInfo}`}
             </h2>
             {effectiveScopeChapter !== 'all' && (
@@ -303,7 +348,7 @@ export default function App() {
               এই ফিল্টার বা সার্চে কোনো মাস্টার টাইপ পাওয়া যায়নি
             </p>
             <p className="text-sm text-[#6B6257] dark:text-[#A69F93]">
-              অন্য অধ্যায় দেখতে "সব ৫ অধ্যায়ে খুঁজুন" চালু করুন অথবা ফিল্টার রিসেট করুন।
+              অন্য অধ্যায় দেখতে &quot;সব {toBanglaDigits(CHAPTERS.length)} অধ্যায়ে খুঁজুন&quot; চালু করুন অথবা ফিল্টার রিসেট করুন।
             </p>
             <button
               type="button"
@@ -330,7 +375,7 @@ export default function App() {
       </main>
 
       <footer className="max-w-7xl mx-auto px-4 sm:px-6 py-8 mt-6 border-t border-[#DFD6C5] dark:border-[#38342E] text-center text-xs text-[#6B6257] dark:text-[#A69F93]">
-        তথ্যসূত্র: চর্চা ২৬ বছরের MBBS/MAT প্রশ্নব্যাংক এনালাইসিস (২০০০–২০২৬) ও NCTB জীববিজ্ঞান ১ম (আবুল হাসান) এবং ২য় পত্র (গাজী আজমল)। অফলাইনে সম্পূর্ণ ব্যবহারযোগ্য।
+        তথ্যসূত্র: চর্চা ২৬ বছরের MBBS/MAT প্রশ্নব্যাংক এনালাইসিস (২০০০–২০২৬), উন্মেষ Final Touch ২০২৬ ও NCTB জীববিজ্ঞান ১ম (আবুল হাসান) এবং ২য় পত্র (গাজী আজমল)। অফলাইনে সম্পূর্ণ ব্যবহারযোগ্য।
       </footer>
 
       <QuizModal
@@ -346,6 +391,11 @@ export default function App() {
         onNextQuestion={handleNextQuestion}
         onClose={() => setQuizOpen(false)}
         onOvertimeTick={() => playChime('overtime', progress.soundEnabled)}
+      />
+
+      <RapidReviewModal
+        isOpen={rapidReviewOpen}
+        onClose={() => setRapidReviewOpen(false)}
       />
 
       {!isOnline && (

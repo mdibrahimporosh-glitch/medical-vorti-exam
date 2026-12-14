@@ -290,6 +290,52 @@ export const TypeCard: React.FC<TypeCardProps> = ({
             </div>
           </section>
 
+          {/* Part 3.5a: 2026 Update Info (shown only when present) */}
+          {typeItem.update2026 && typeItem.update2026.length > 0 && (
+            <section className="space-y-2" data-testid={`update2026-${typeItem.id}`}>
+              <h4 className="text-sm font-bold text-[#2E7D67] dark:text-[#5FA892]">
+                🆕 ২০২৬ আপডেট ইনফো (Final Touch ও এক্সট্রা রাইটার)
+              </h4>
+              <ul className="rounded-xl border border-[#2E7D67]/30 dark:border-[#5FA892]/30 bg-[#2E7D67]/[0.07] dark:bg-[#5FA892]/10 p-3.5 space-y-1.5 text-sm text-[#2B2620] dark:text-[#E8E2D5] leading-[1.75]">
+                {typeItem.update2026.map((info, idx) => (
+                  <li key={idx} className="flex items-start gap-2.5">
+                    <span className="font-mono text-xs font-bold text-[#2E7D67] dark:text-[#5FA892] mt-1 shrink-0">
+                      ★
+                    </span>
+                    <span>{info}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {/* Part 3.5b: Information Twists (2-Column Confusion Killer) */}
+          {typeItem.infoTwists && typeItem.infoTwists.length > 0 && (
+            <section className="space-y-2" data-testid={`infoTwists-${typeItem.id}`}>
+              <h4 className="text-sm font-bold text-[#B4691E] dark:text-[#D9A05B]">
+                ⚡ ইনফরমেশন টুইস্ট (কনফিউশন কিলার)
+              </h4>
+              <div className="rounded-xl border border-[#B4691E]/30 dark:border-[#D9A05B]/30 bg-[#B4691E]/[0.06] dark:bg-[#D9A05B]/[0.09] overflow-hidden divide-y divide-[#DFD6C5]/75 dark:divide-[#38342E]">
+                {typeItem.infoTwists.map((pair, idx) => (
+                  <div
+                    key={idx}
+                    className="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-center gap-2 px-3.5 py-2.5 text-xs sm:text-sm leading-[1.65]"
+                  >
+                    <div className="text-[#2B2620] dark:text-[#E8E2D5] font-medium">
+                      {pair.left}
+                    </div>
+                    <span className="inline-flex items-center justify-center px-2 py-0.5 rounded-md bg-[#EFE8DA] dark:bg-[#2A2723] border border-[#B4691E]/30 dark:border-[#D9A05B]/35 text-[11px] font-bold text-[#B4691E] dark:text-[#D9A05B] w-fit">
+                      বনাম
+                    </span>
+                    <div className="text-[#2B2620] dark:text-[#E8E2D5] font-medium">
+                      {pair.right}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
           {/* Part 4: Medical Traps */}
           <section className="space-y-2">
             <h4 className="text-sm font-bold text-[#B84A42] dark:text-[#D4726A]">

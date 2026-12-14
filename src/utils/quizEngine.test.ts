@@ -1,6 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ALL_QUESTIONS, ALL_TYPES, CHAPTERS, TYPES_BY_CHAPTER } from '../data/index';
+import {
+  ALL_QUESTIONS,
+  ALL_TYPES,
+  CHAPTERS,
+  RAPID_REVIEW_TABS,
+  TYPES_BY_CHAPTER,
+} from '../data/index';
 import {
   ANTI_REPEAT_BUFFER_SIZE,
   STORAGE_KEY,
@@ -19,31 +25,47 @@ import {
   selectNextQuestion,
 } from './quizEngine';
 
-test('data integrity: 5 chapters, 34 master types, 278 real Chorcha questions total', () => {
-  assert.equal(CHAPTERS.length, 5);
-  assert.equal(ALL_TYPES.length, 34);
+test('data integrity: 10 chapters (5 Phase 1 + 5 Phase 2), 65 master types, 468 real MAT questions total', () => {
+  assert.equal(CHAPTERS.length, 10);
+  assert.equal(CHAPTERS.filter((c) => c.phase === 1).length, 5);
+  assert.equal(CHAPTERS.filter((c) => c.phase === 2).length, 5);
+  assert.equal(ALL_TYPES.length, 65);
+  assert.equal(RAPID_REVIEW_TABS.length, 6);
 
-  const expectedCounts = { ch1: 7, ch2: 7, ch3: 6, ch4: 7, ch5: 7 };
+  const expectedCounts: Record<string, number> = {
+    ch1: 7,
+    ch2: 7,
+    ch3: 6,
+    ch4: 7,
+    ch5: 7,
+    ch6: 6,
+    ch7: 7,
+    ch8: 6,
+    ch9: 6,
+    ch10: 6,
+  };
   for (const ch of CHAPTERS) {
     const chTypes = TYPES_BY_CHAPTER[ch.id];
     assert.equal(chTypes.length, expectedCounts[ch.id], `Chapter ${ch.id} type count`);
     const sum = chTypes.reduce((acc, t) => acc + t.questionCount, 0);
-    assert.equal(sum, ch.questionCount, `Chapter ${ch.id} Chorcha question count sum`);
+    assert.equal(sum, ch.questionCount, `Chapter ${ch.id} MAT question count sum`);
   }
 
   const grandTotal = ALL_TYPES.reduce((acc, t) => acc + t.questionCount, 0);
-  assert.equal(grandTotal, 278);
+  assert.equal(grandTotal, 468);
 });
 
-test('question bank quality: 300+ unique MCQs, >=8 per type, 4 unique options each', () => {
-  assert.ok(ALL_QUESTIONS.length >= 300, `Expected >= 300 questions, got ${ALL_QUESTIONS.length}`);
+test('question bank quality: 750+ unique MCQs, >=8 per type, 4 unique options each, valid typeId', () => {
+  assert.ok(ALL_QUESTIONS.length >= 750, `Expected >= 750 questions, got ${ALL_QUESTIONS.length}`);
 
+  const validTypeIds = new Set(ALL_TYPES.map((t) => t.id));
   const seenIds = new Set<string>();
   const countByType = new Map<string, number>();
 
   for (const q of ALL_QUESTIONS) {
     assert.ok(!seenIds.has(q.id), `Duplicate question id: ${q.id}`);
     seenIds.add(q.id);
+    assert.ok(validTypeIds.has(q.typeId), `Invalid typeId on ${q.id}: ${q.typeId}`);
 
     assert.equal(q.options.length, 4, `Question ${q.id} must have 4 options`);
     const uniqueOptions = new Set(q.options.map((opt) => opt.trim()));
@@ -62,8 +84,8 @@ test('question bank quality: 300+ unique MCQs, >=8 per type, 4 unique options ea
 
   const diagramPool = getQuizPool(ALL_QUESTIONS, 'diagram');
   const trapPool = getQuizPool(ALL_QUESTIONS, 'trap');
-  assert.ok(diagramPool.length >= 35, `Expected >= 35 diagram questions, got ${diagramPool.length}`);
-  assert.ok(trapPool.length >= 50, `Expected >= 50 trap questions, got ${trapPool.length}`);
+  assert.ok(diagramPool.length >= 60, `Expected >= 60 diagram questions, got ${diagramPool.length}`);
+  assert.ok(trapPool.length >= 100, `Expected >= 100 trap questions, got ${trapPool.length}`);
 });
 
 test('medical scoring math (+1.00 correct, -0.25 wrong) and formatting', () => {
@@ -84,14 +106,13 @@ test('30-second negative overtime timer formatting', () => {
   assert.deepEqual(formatOvertimeTimer(-14), { label: '-14s', isOvertime: true, isWarning: false });
 });
 
-test('Round-Robin rotation and 6-question anti-repeat buffer', () => {
+test('Round-Robin rotation across all 65 types and 6-question anti-repeat buffer', () => {
   const pool = getQuizPool(ALL_QUESTIONS, 'rapid');
   const ordered = buildRoundRobinOrder(pool);
-  // First 34 questions in round-robin must come from 34 distinct types
-  const first34Types = new Set(ordered.slice(0, 34).map((q) => q.typeId));
-  assert.equal(first34Types.size, 34);
+  // First 65 questions in round-robin must come from 65 distinct types
+  const first65Types = new Set(ordered.slice(0, 65).map((q) => q.typeId));
+  assert.equal(first65Types.size, 65);
 
-  // Single-type pool (9 questions) with 6-question anti-repeat buffer never repeats within 6 turns
   const typePool = getQuizPool(ALL_QUESTIONS, 'type', 'ch1_t1');
   let recent: string[] = [];
   let rrMap: Record<string, number> = {};
@@ -125,14 +146,14 @@ test('progress recording, mastery calculation, and localStorage persistence unde
 
   progress = recordAnswerInProgress(progress, sampleQs[0], true);
   progress = recordAnswerInProgress(progress, sampleQs[1], true);
-  assert.equal(isTypeMastered(progress.typeStats['ch1_t1']), false); // only 2 attempts
+  assert.equal(isTypeMastered(progress.typeStats['ch1_t1']), false);
 
   progress = recordAnswerInProgress(progress, sampleQs[2], true);
-  assert.equal(isTypeMastered(progress.typeStats['ch1_t1']), true); // 3/3 = 100%
+  assert.equal(isTypeMastered(progress.typeStats['ch1_t1']), true);
 
   progress = recordAnswerInProgress(progress, sampleQs[3], false);
-  assert.equal(progress.netScore, 2.75); // 3 * 1 - 1 * 0.25
-  assert.equal(isTypeMastered(progress.typeStats['ch1_t1']), true); // 3/4 = 75%
+  assert.equal(progress.netScore, 2.75);
+  assert.equal(isTypeMastered(progress.typeStats['ch1_t1']), true);
   assert.equal(countMasteredTypes(ALL_TYPES, progress.typeStats), 1);
 
   saveProgress(progress, mockStorage);
@@ -143,7 +164,7 @@ test('progress recording, mastery calculation, and localStorage persistence unde
   assert.equal(reloaded.typeStats['ch1_t1'].correct, 3);
 });
 
-test('filtering by chapter, importance, memory strategy, and search query', () => {
+test('filtering by chapter, Crash Mode (highest importance), memory strategy, and update2026/infoTwists search', () => {
   const ch3Rhymes = filterMasterTypes(ALL_TYPES, {
     chapterId: 'ch3',
     importance: 'highest',
@@ -153,11 +174,22 @@ test('filtering by chapter, importance, memory strategy, and search query', () =
   assert.equal(ch3Rhymes.length, 1);
   assert.equal(ch3Rhymes[0].id, 'ch3_t3');
 
-  const mediumCh1 = filterMasterTypes(ALL_TYPES, {
-    chapterId: 'ch1',
-    importance: 'medium',
+  const crashAll = filterMasterTypes(ALL_TYPES, {
+    chapterId: 'all',
+    importance: 'highest',
     memoryStrategy: 'all',
     searchQuery: '',
   });
-  assert.equal(mediumCh1.length, 2);
+  assert.ok(crashAll.length >= 35, `Expected >= 35 highest-importance crash types, got ${crashAll.length}`);
+  assert.ok(crashAll.every((t) => t.importance === 'highest'));
+
+  // Search matching Phase 2 infoTwists / update2026 text
+  const haversianSearch = filterMasterTypes(ALL_TYPES, {
+    chapterId: 'ch9',
+    importance: 'all',
+    memoryStrategy: 'all',
+    searchQuery: 'ট্র্যাবেকুলি',
+  });
+  assert.equal(haversianSearch.length, 1);
+  assert.equal(haversianSearch[0].id, 'ch9_t3');
 });

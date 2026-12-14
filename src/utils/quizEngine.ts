@@ -268,12 +268,15 @@ export function filterMasterTypes(
       return false;
     }
     if (query.length > 0) {
+      const twistTokens = (item.infoTwists ?? []).flatMap((pair) => [pair.left, pair.right]);
       const haystack = [
         item.title,
         item.memoryHeadline,
         item.memoryContent,
         ...item.quickSummary,
         ...item.nctbBasics,
+        ...(item.update2026 ?? []),
+        ...twistTokens,
         ...item.medicalTraps,
         ...item.recentYears,
       ]

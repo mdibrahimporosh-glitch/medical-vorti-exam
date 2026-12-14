@@ -45,10 +45,52 @@ import {
   ToothTongueSvg,
   VillusLayersSvg,
 } from './Ch5Diagrams';
+import {
+  AminoAcidsProteinsSvg,
+  BiomoleculeBondsSvg,
+  CarbsClassificationSvg,
+  EnzymeKineticsSvg,
+  LipidsClassesSvg,
+  SecondaryMetabolitesSvg,
+} from './Ch6Diagrams';
+import {
+  DnaDoubleHelixSvg,
+  DnaReplicationCodeSvg,
+  FluidMosaicCellSvg,
+  GolgiLysosomeErSvg,
+  MitochondriaChloroplastRibosomeSvg,
+  PeroxisomeGlyoxysomeSvg,
+  ProkaryoteVsEukaryoteSvg,
+} from './Ch7Diagrams';
+import {
+  GrasshopperCirculationExcretionSvg,
+  HydraNematocystsSvg,
+  HydraSymbiosisSvg,
+  OmmatidiumEyeSvg,
+  RohuVenousHeartSvg,
+  RohuVesselsHaldaSvg,
+} from './Ch8Diagrams';
+import {
+  BodyLeversSvg,
+  BoneFractureRiceSvg,
+  HaversianBoneSystemSvg,
+  HumanSkeleton206Svg,
+  SarcomereMuscleSvg,
+  VertebralColumnRibsSvg,
+} from './Ch9Diagrams';
+import {
+  ChordataClassesSvg,
+  ChordataSubphylaSvg,
+  CoelomTypesSvg,
+  InvertebratePhylaSvg,
+  MinorPhylaBiodiversitySvg,
+  ScientificNamesMatchSvg,
+} from './Ch10Diagrams';
 import type { SvgDiagramProps } from './SvgLabel';
 import { ILLUSTRATED_PLATES, IllustratedPlate } from './IllustratedPlate';
 
 const DIAGRAM_COMPONENTS: Record<DiagramId, React.FC<SvgDiagramProps>> = {
+  // Phase 1
   plasmodium_cycle: PlasmodiumCycleSvg,
   virus_vs_bacteria_diseases: VirusVsBacteriaDiseasesSvg,
   t2_phage_tmv: T2PhageTmvSvg,
@@ -83,6 +125,38 @@ const DIAGRAM_COMPONENTS: Record<DiagramId, React.FC<SvgDiagramProps>> = {
   stomach_parietal: StomachParietalSvg,
   tooth_tongue: ToothTongueSvg,
   bmi_nutrition: BmiNutritionSvg,
+  // Phase 2
+  carbs_classification: CarbsClassificationSvg,
+  amino_acids_proteins: AminoAcidsProteinsSvg,
+  enzyme_kinetics: EnzymeKineticsSvg,
+  lipids_classes: LipidsClassesSvg,
+  biomolecule_bonds: BiomoleculeBondsSvg,
+  secondary_metabolites: SecondaryMetabolitesSvg,
+  fluid_mosaic_cell: FluidMosaicCellSvg,
+  mitochondria_chloroplast_ribosome: MitochondriaChloroplastRibosomeSvg,
+  golgi_lysosome_er: GolgiLysosomeErSvg,
+  dna_double_helix: DnaDoubleHelixSvg,
+  dna_replication_code: DnaReplicationCodeSvg,
+  prokaryote_vs_eukaryote: ProkaryoteVsEukaryoteSvg,
+  peroxisome_glyoxysome: PeroxisomeGlyoxysomeSvg,
+  hydra_nematocysts: HydraNematocystsSvg,
+  hydra_symbiosis: HydraSymbiosisSvg,
+  ommatidium_eye: OmmatidiumEyeSvg,
+  grasshopper_circulation_excretion: GrasshopperCirculationExcretionSvg,
+  rohu_venous_heart: RohuVenousHeartSvg,
+  rohu_vessels_halda: RohuVesselsHaldaSvg,
+  human_skeleton_206: HumanSkeleton206Svg,
+  vertebral_column_ribs: VertebralColumnRibsSvg,
+  haversian_bone_system: HaversianBoneSystemSvg,
+  sarcomere_muscle: SarcomereMuscleSvg,
+  bone_fracture_rice: BoneFractureRiceSvg,
+  body_levers: BodyLeversSvg,
+  coelom_types: CoelomTypesSvg,
+  invertebrate_phyla: InvertebratePhylaSvg,
+  chordata_subphyla: ChordataSubphylaSvg,
+  chordata_classes: ChordataClassesSvg,
+  minor_phyla_biodiversity: MinorPhylaBiodiversitySvg,
+  scientific_names_match: ScientificNamesMatchSvg,
 };
 
 interface DiagramRendererProps {
