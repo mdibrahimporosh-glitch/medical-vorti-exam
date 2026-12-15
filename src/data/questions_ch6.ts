@@ -612,7 +612,7 @@ export const QUESTIONS_CH6: Question[] = [
   },
   {
     id: 'ch6_t4_q12',
-    typeId: 'ch6_t4',
+    typeId: 'ch6_t5',
     chapterId: 'ch6',
     question: 'লিপিড শনাক্তকরণে কোন রঞ্জক পরীক্ষা ব্যবহৃত হয়?',
     options: ['আয়োডিন পরীক্ষা', 'বিউরেট পরীক্ষা', 'সুদান-III পরীক্ষা', 'ফেলিং পরীক্ষা'],

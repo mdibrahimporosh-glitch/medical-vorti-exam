@@ -127,7 +127,7 @@ export const QUESTIONS_CH8: Question[] = [
   },
   {
     id: 'ch8_t1_q12',
-    typeId: 'ch8_t1',
+    typeId: 'ch8_t2',
     chapterId: 'ch8',
     question: 'হাইড্রার অযৌন জননের সবচেয়ে স্বাভাবিক ও সাধারণ প্রক্রিয়া কোনটি?',
     options: ['দ্বি-বিভাজন', 'মুকুলোদগম (Budding)', 'পুনরুৎপত্তি', 'স্পোরুলেশন'],
@@ -445,7 +445,7 @@ export const QUESTIONS_CH8: Question[] = [
   },
   {
     id: 'ch8_t3_q11',
-    typeId: 'ch8_t3',
+    typeId: 'ch8_t4',
     chapterId: 'ch8',
     question: 'ঘাসফড়িংয়ের রূপান্তর (Metamorphosis) কোন ধরনের এবং শিশু দশাকে কী বলে?',
     options: [
@@ -461,7 +461,7 @@ export const QUESTIONS_CH8: Question[] = [
   },
   {
     id: 'ch8_t3_q12',
-    typeId: 'ch8_t3',
+    typeId: 'ch8_t4',
     chapterId: 'ch8',
     question: 'ঘাসফড়িংয়ের খোলস মোচন (Ecdysis / Molting) নিয়ন্ত্রণ করে কোন হরমোন?',
     options: ['ইনসুলিন', 'একডাইসোন (প্রোথোরাসিক গ্রন্থি)', 'জুভেনাইল হরমোন', 'অ্যাড্রেনালিন'],
@@ -547,7 +547,7 @@ export const QUESTIONS_CH8: Question[] = [
   },
   {
     id: 'ch8_t4_q4',
-    typeId: 'ch8_t4',
+    typeId: 'ch8_t3',
     chapterId: 'ch8',
     question: 'ঘাসফড়িংয়ের দেহে মোট কয় জোড়া শ্বাসরন্ধ্র বা স্পাইরাকল (Spiracles) থাকে?',
     options: ['৬ জোড়া', '৮ জোড়া', '১০ জোড়া (বক্ষে ২ জোড়া + উদরে ৮ জোড়া)', '১২ জোড়া'],
@@ -558,7 +558,7 @@ export const QUESTIONS_CH8: Question[] = [
   },
   {
     id: 'ch8_t4_q5',
-    typeId: 'ch8_t4',
+    typeId: 'ch8_t3',
     chapterId: 'ch8',
     question: 'ঘাসফড়িংয়ের ট্রাকিয়া চুপসে যাওয়া থেকে রক্ষা করে কোন গঠন?',
     options: ['তরুণাস্থি বলয়', 'টিনিডিয়া (কাইটিনময় সর্পিল বলয়)', 'পেশি বলয়', 'অস্থি বলয়'],

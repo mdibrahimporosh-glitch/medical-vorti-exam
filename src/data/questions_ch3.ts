@@ -708,7 +708,7 @@ export const QUESTIONS_CH3: Question[] = [
   },
   {
     id: 'ch3_t1_q13',
-    typeId: 'ch3_t1',
+    typeId: 'ch3_t6',
     chapterId: 'ch3',
     question: 'স্নায়ুতন্ত্রে উদ্দীপনা পরিবহনের সর্বোচ্চ বেগ এবং ক্ষুদ্রতম অ্যাক্সনের দৈর্ঘ্য যথাক্রমে কত?',
     options: ['10 m/s ও 10 mm', '100 m/s ও 1 mm', '300 m/s ও 5 mm', '50 m/s ও 0.1 mm'],

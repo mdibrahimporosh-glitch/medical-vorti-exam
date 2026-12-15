@@ -817,7 +817,7 @@ export const QUESTIONS_CH7: Question[] = [
   },
   {
     id: 'ch7_t5_q12',
-    typeId: 'ch7_t5',
+    typeId: 'ch7_t6',
     chapterId: 'ch7',
     question: 'জিনের কার্যকরী একক, পুনর্বিন্যাসের একক এবং মিউটেশনের একক যথাক্রমে কী?',
     options: [
@@ -891,7 +891,7 @@ export const QUESTIONS_CH7: Question[] = [
   },
   {
     id: 'ch7_t6_q6',
-    typeId: 'ch7_t6',
+    typeId: 'ch7_t3',
     chapterId: 'ch7',
     question: 'নিচের কোনটি কেবল প্রাণীকোষে থাকে, কিন্তু উচ্চতর উদ্ভিদকোষে অনুপস্থিত?',
     options: ['মাইটোকন্ড্রিয়া', 'সেন্ট্রিওল', 'গলগি বডি', 'রাইবোসোম'],
@@ -911,7 +911,7 @@ export const QUESTIONS_CH7: Question[] = [
   },
   {
     id: 'ch7_t6_q8',
-    typeId: 'ch7_t6',
+    typeId: 'ch7_t7',
     chapterId: 'ch7',
     question: 'উদ্ভিদ কোষগহ্বরকে ঘিরে থাকা এক-স্তরবিশিষ্ট পাতলা পর্দাকে কী বলে?',
     options: ['প্লাজমালেমা', 'টনোপ্লাস্ট', 'সারকোলেমা', 'নিউক্লিওলেমা'],
@@ -971,7 +971,7 @@ export const QUESTIONS_CH7: Question[] = [
   },
   {
     id: 'ch7_t7_q4',
-    typeId: 'ch7_t7',
+    typeId: 'ch7_t3',
     chapterId: 'ch7',
     question: 'একটি সেন্ট্রিওলের প্রস্থচ্ছেদে মাইক্রোটিউবিউলের বিন্যাস কেমন হয়?',
     options: ['৯ + ২ বিন্যাস', '৯ + ০ (৯টি ত্রয়ী বা Triplet) বিন্যাস', '৫ + ২ বিন্যাস', '৭ + ১ বিন্যাস'],

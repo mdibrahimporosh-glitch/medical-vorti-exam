@@ -922,7 +922,7 @@ export const QUESTIONS_CH2: Question[] = [
   },
   {
     id: 'ch2_t3_q12',
-    typeId: 'ch2_t3',
+    typeId: 'ch2_t7',
     chapterId: 'ch2',
     question: 'C3 (ক্যালভিন) চক্রে উৎপন্ন প্রথম অস্থায়ী যৌগ এবং প্রথম স্থায়ী যৌগ যথাক্রমে কোনটি?',
     options: [
